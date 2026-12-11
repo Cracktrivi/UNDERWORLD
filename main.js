@@ -1,31 +1,57 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const botones = document.querySelectorAll('.producto .comprar');
+  const contenedor = document.querySelector('.productos');
+  const toast = document.getElementById('toast-carrito');
+  let temporizador;
 
-  botones.forEach(boton => {
-    boton.addEventListener('click', () => {
-      const card = boton.closest('.producto');
-      const id = card.dataset.id;
-      const nombre = card.dataset.nombre;
-      const precio = parseFloat(card.dataset.precio);
+  function leerCarrito() {
+    try {
+      const datos = JSON.parse(localStorage.getItem('carrito'));
+      return Array.isArray(datos) ? datos : [];
+    } catch {
+      return [];
+    }
+  }
 
-      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-
-      const existente = carrito.find(item => item.id === id);
-      if (existente) {
-        existente.cantidad += 1;
-      } else {
-        carrito.push({ id, nombre, precio, cantidad: 1 });
-      }
-
+  function guardarCarrito(carrito) {
+    try {
       localStorage.setItem('carrito', JSON.stringify(carrito));
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
-      const toast = document.getElementById('toast-carrito');
-      toast.textContent = `${nombre} añadido al carrito`;
-      toast.style.display = 'block';
+  function mostrarToast(mensaje) {
+    toast.textContent = mensaje;
+    toast.style.display = 'block';
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => {
+      toast.style.display = 'none';
+    }, 2000);
+  }
 
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 2000); 
-    });
+  contenedor.addEventListener('click', (e) => {
+    const boton = e.target.closest('.comprar');
+    if (!boton) return;
+
+    const { id, nombre, precio } = boton.closest('.producto').dataset;
+    const precioNum = parseFloat(precio);
+
+    if (!id || !nombre || Number.isNaN(precioNum)) return;
+
+    const carrito = leerCarrito();
+    const existente = carrito.find(item => item.id === id);
+
+    if (existente) {
+      existente.cantidad += 1;
+    } else {
+      carrito.push({ id, nombre, precio: precioNum, cantidad: 1 });
+    }
+
+    if (guardarCarrito(carrito)) {
+      mostrarToast(`${nombre} añadido al carrito`);
+    } else {
+      mostrarToast('No se pudo guardar el carrito');
+    }
   });
 });
