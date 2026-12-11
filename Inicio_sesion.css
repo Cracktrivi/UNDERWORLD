@@ -20,9 +20,9 @@ body {
   --bg-color: #fff;
   --main-color: #323232;
 
-  font-size: clamp(16px, 0.8vw + 11px, 24px);
+  font-size: clamp(16px, min(1.2vw + 8px, 3vh), 32px);
   width: 100%;
-  max-width: 22em;
+  max-width: 24em;
   padding: 1.5em;
   background: var(--background);
   display: flex;
