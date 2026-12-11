@@ -1,66 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tienda UNDERWORLD</title>
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilom.css">
   <script src="main.js" defer></script>
 </head>
 <body>
   <header>
-    <h1>UNDERWORLD</h1>
     <img src="logo3.png" alt="UNDERWORLD" class="logo-marca">
+    <h1>UNDERWORLD</h1>
     <div class="button-container">
-      <button class="button">
-        <a href="Carrito.html"><strong>🛒</strong></a>
-      </button>
-      <button class="button">
-        <a href="Inicio_sesion.html">Log in ➜</a>
-      </button>
-      <button class="button">
-        <a href="#"><strong>👤</strong></a>
-      </button>
+      <a class="button" href="Carrito.html" aria-label="Carrito"><span class="icon">🛒</span></a>
+      <a class="button" href="Inicio_sesion.html">Log in ➜</a>
+      <a class="button" href="#" aria-label="Perfil"><span class="icon">👤</span></a>
     </div>
   </header>
 
-  <div id="toast-carrito"></div>
+  <div id="toast-carrito" role="status" aria-live="polite"></div>
 
+  <main>
+    <section class="productos">
+      <div class="producto" data-id="1" data-nombre="Camiseta negra UNDERWORLD" data-precio="20">
+        <img src="Multimedia.jpg" alt="Camiseta negra UNDERWORLD">
+        <h2>Camiseta negra UNDERWORLD</h2>
+        <p>€20.00</p>
+        <button class="comprar">Comprar</button>
+      </div>
 
-  <section class="productos">
-    <div class="producto" data-id="1" data-nombre="Camiseta negra UNDERWORLD" data-precio="20">
-      <img src="Multimedia.jpg" alt="Sudadera Colorida">
-      <h2>Camiseta negra UNDERWORLD</h2>
-      <p>€20.00</p>
-      <button class="comprar">Comprar</button>
-    </div>
+      <div class="producto" data-id="2" data-nombre="Camiseta verde UNDERWORLD" data-precio="20">
+        <img src="verde.jpg" alt="Camiseta verde UNDERWORLD">
+        <h2>Camiseta verde UNDERWORLD</h2>
+        <p>€20.00</p>
+        <button class="comprar">Comprar</button>
+      </div>
 
-    <div class="producto" data-id="2" data-nombre="Camiseta verde UNDERWORLD" data-precio="20">
-      <img src="verde.jpg" alt="Camisa Unisex">
-      <h2>Camiseta verde UNDERWORLD</h2>
-      <p>€20.00</p>
-      <button class="comprar">Comprar</button>
-    </div>
+      <div class="producto" data-id="3" data-nombre="Camiseta Azul UNDERWORLD" data-precio="20">
+        <img src="azul.jpg" alt="Camiseta azul UNDERWORLD">
+        <h2>Camiseta Azul UNDERWORLD</h2>
+        <p>€20.00</p>
+        <button class="comprar">Comprar</button>
+      </div>
+    </section>
+  </main>
 
-    <div class="producto" data-id="3" data-nombre="Camiseta Azul UNDERWORLD" data-precio="20">
-      <img src="azul.jpg" alt="Pantalón Juvenil">
-      <h2>Camiseta Azul UNDERWORLD</h2>
-      <p>€20.00</p>
-      <button class="comprar">Comprar</button>
-    </div>
-  </section>
-
- <footer class="footer">
+  <footer class="footer">
     <div class="footer-cols">
       <div class="footer-col">
         <h3>Conócenos</h3>
         <a href="#">Trabajar en UNDERWORLD</a>
-        <br>
         <a href="#">Sobre UNDERWORLD</a>
       </div>
-
     </div>
-    <br>
     <div class="footer-copy">
       &copy; UNDERWORLD. Todos los derechos reservados.
     </div>
