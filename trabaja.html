@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabaja con nosotros | UNDERWORLD</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilom.css">
+  <link rel="stylesheet" href="paginas.css">
+</head>
+<body>
+  <header>
+    <img src="logo3.png" alt="UNDERWORLD" class="logo-marca">
+    <h1>UNDERWORLD</h1>
+    <div class="button-container">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="Carrito.html" aria-label="Carrito"><span class="icon">🛒</span></a>
+      <a class="button" href="Inicio_sesion.html">Log in ➜</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-pagina">
+      <h2>Trabaja con nosotros</h2>
+      <p>Buscamos personas creativas y con ganas de aprender para crecer juntos. Mira nuestras ofertas y envíanos tu candidatura.</p>
+    </section>
+
+    <section class="bloque">
+      <h2>Ofertas abiertas</h2>
+      <div class="tarjetas">
+        <article class="tarjeta oferta">
+          <h3>Diseñador/a gráfico</h3>
+          <ul class="etiquetas">
+            <li>Media jornada</li>
+            <li>Remoto</li>
+          </ul>
+          <p>Crea los estampados de las próximas colecciones y mantén la identidad visual de la marca.</p>
+          <a class="boton-enlace" href="#candidatura">Solicitar</a>
+        </article>
+
+        <article class="tarjeta oferta">
+          <h3>Desarrollador/a web</h3>
+          <ul class="etiquetas">
+            <li>Prácticas</li>
+            <li>Málaga</li>
+          </ul>
+          <p>Mejora la tienda online con HTML, CSS y JavaScript y colabora en nuevas funcionalidades.</p>
+          <a class="boton-enlace" href="#candidatura">Solicitar</a>
+        </article>
+
+        <article class="tarjeta oferta">
+          <h3>Atención al cliente</h3>
+          <ul class="etiquetas">
+            <li>Jornada completa</li>
+            <li>Híbrido</li>
+          </ul>
+          <p>Resuelve dudas de clientes, gestiona pedidos y devoluciones con un trato cercano.</p>
+          <a class="boton-enlace" href="#candidatura">Solicitar</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="candidatura" class="bloque">
+      <h2>Envía tu candidatura</h2>
+      <form class="formulario-trabajo" action="#" method="post" enctype="multipart/form-data">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" name="nombre" autocomplete="name" required>
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" name="email" autocomplete="email" required>
+
+        <label for="puesto">Puesto</label>
+        <select id="puesto" name="puesto" required>
+          <option value="" disabled selected>Selecciona un puesto</option>
+          <option>Diseñador/a gráfico</option>
+          <option>Desarrollador/a web</option>
+          <option>Atención al cliente</option>
+          <option>Candidatura espontánea</option>
+        </select>
+
+        <label for="cv">Currículum (PDF)</label>
+        <input id="cv" type="file" name="cv" accept=".pdf" required>
+
+        <label for="mensaje">Cuéntanos por qué quieres trabajar con nosotros</label>
+        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+        <button type="submit" class="comprar">Enviar candidatura</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Conócenos</h3>
+        <a href="trabaja.html">Trabajar en UNDERWORLD</a>
+        <a href="sobre-nosotros.html">Sobre UNDERWORLD</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; UNDERWORLD. Todos los derechos reservados.
+    </div>
+  </footer>
+</body>
+</html>
