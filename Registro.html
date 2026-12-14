@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | UNDERWORLD</title>
+    <link rel="stylesheet" href="Registro.css">
+    <script src="registro.js" defer></script>
+</head>
+<body>
+    <form id="registro-form" class="form" novalidate>
+        <p>Únete a UNDERWORLD
+            <span>Crea tu cuenta para continuar</span>
+        </p>
+
+        <input id="nombre" type="text" placeholder="Nombre de usuario" required minlength="3">
+
+        <input id="email" type="email" placeholder="Correo electrónico" required>
+
+        <input id="password" type="password" placeholder="Contraseña" required minlength="6">
+
+        <input id="confirm-password" type="password" placeholder="Repite la contraseña" required>
+
+        <button type="submit" class="oauthButton">Crear cuenta</button>
+
+        <p id="registro-msg" class="form-msg"></p>
+
+        <p class="login-link">
+            ¿Ya tienes cuenta?
+            <a href="Inicio_sesion.html">Inicia sesión</a>
+        </p>
+
+        <a href="index.html" class="oauthButton volver">Volver a la tienda</a>
+    </form>
+</body>
+</html>
