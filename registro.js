@@ -1,61 +1,49 @@
+
 document.addEventListener('DOMContentLoaded', () => {
 
     const form = document.getElementById('registro-form');
-    const nombre = document.getElementById('nombre');
-    const email = document.getElementById('email');
-    const password = document.getElementById('password');
-    const confirmar = document.getElementById('confirm-password');
     const msg = document.getElementById('registro-msg');
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const nombreValor = nombre.value.trim();
-        const emailValor = email.value.trim().toLowerCase();
-        const passValor = password.value;
+        const datos = {
+            nombre: document.getElementById('nombre').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value
+        };
 
-        if (nombreValor.length < 3) {
-            mostrar('El nombre debe tener 3 caracteres mínimo.', 'error');
+        const confirmar = document.getElementById('confirm-password').value;
+
+        if (datos.password !== confirmar) {
+            msg.textContent = 'Las contraseñas no coinciden';
             return;
         }
 
-        if (!email.checkValidity()) {
-            mostrar('Introduce un correo válido.', 'error');
-            return;
+        try {
+            const respuesta = await fetch('registroBE.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(datos)
+            });
+
+            const resultado = await respuesta.json();
+
+            msg.textContent = resultado.mensaje;
+
+            if (resultado.success) {
+                msg.className = 'form-msg ok';
+                form.reset();
+            } else {
+                msg.className = 'form-msg error';
+            }
+
+        } catch (error) {
+            msg.textContent = 'Error de conexión con el servidor';
+            msg.className = 'form-msg error';
         }
-
-        if (passValor.length < 6) {
-            mostrar('La contraseña debe tener 6 caracteres mínimo.', 'error');
-            return;
-        }
-
-        if (passValor !== confirmar.value) {
-            mostrar('Las contraseñas no coinciden.', 'error');
-            return;
-        }
-
-        let usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
-
-        if (usuarios.some(u => u.email === emailValor)) {
-            mostrar('Este correo ya está registrado.', 'error');
-            return;
-        }
-
-        usuarios.push({
-            nombre: nombreValor,
-            email: emailValor,
-            password: passValor
-        });
-
-        localStorage.setItem('usuarios', JSON.stringify(usuarios));
-
-        mostrar('¡Cuenta creada correctamente!', 'ok');
-
-        form.reset();
     });
 
-    function mostrar(texto, tipo) {
-        msg.textContent = texto;
-        msg.className = 'form-msg ' + tipo;
-    }
 });
